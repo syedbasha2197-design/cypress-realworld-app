@@ -1,0 +1,89 @@
+# Take-home suite: GraphQL/REST API specs first (fast, fail early), then UI specs.
+#
+# Each job starts its own frontend + API: the backend is a single JSON file, so
+# runs must never share one. Tests reset that file per test (/testData/seed).
+#
+# Quality gate (job fails on any of these):
+#   - any failing test (retries are off, so a flaky test is a failure, not hidden)
+#   - a breaking GraphQL schema change (graphql-schema.spec.ts)
+#   - a new serious/critical axe violation (accessibility.spec.ts)
+# Known defects are pinned as current behaviour, so fixing one also fails its
+# test, deliberately, until the test is flipped to the expected behaviour.
+
+name: Take-home suite
+
+on:
+  push:
+    branches: [develop, "take-home/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: take-home-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Electron: Chrome/Edge 158 crash Cypress 16.1.1 before any spec runs (see TESTING.md).
+  CYPRESS_BROWSER: electron
+
+jobs:
+  api:
+    name: API specs (GraphQL + REST)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Install, start app, run API specs
+        uses: cypress-io/github-action@v6
+        with:
+          start: yarn start
+          wait-on: "http://localhost:3000, http://localhost:3001"
+          wait-on-timeout: 180
+          browser: ${{ env.CYPRESS_BROWSER }}
+          spec: cypress/tests/api/**/*.spec.ts
+          config: retries=0
+
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
+
+  ui:
+    name: UI specs
+    needs: api # do not spend minutes on the browser suite if the API layer is broken
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Install, start app, run UI specs
+        uses: cypress-io/github-action@v6
+        with:
+          start: yarn start
+          wait-on: "http://localhost:3000, http://localhost:3001"
+          wait-on-timeout: 180
+          browser: ${{ env.CYPRESS_BROWSER }}
+          spec: cypress/tests/ui/**/*.spec.ts
+          config: retries=0,video=true
+
+      - name: Upload videos and screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-failure-artifacts
+          path: |
+            cypress/videos
+            cypress/screenshots
+          if-no-files-found: ignore

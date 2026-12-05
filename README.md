@@ -1,3 +1,5 @@
+> **Take-home submission:** start with [TESTING.md](TESTING.md) (run in 3 commands), then [TEST-STRATEGY.md](TEST-STRATEGY.md), [DEFECTS.md](DEFECTS.md) and [AI-LOG.md](AI-LOG.md).
+
 <p align="center">
   <!-- We use two SVGs here so that this displays correctly
     on Github. This might not look right in other Markdown previewers. -->
@@ -37,7 +39,7 @@ A payment application to demonstrate <strong>real-world</strong> usage of <a hre
   <img style='width: 70%' alt="Cypress Real World App" src="./public/img/rwa-readme-screenshot.png" />
 </p>
 
-> 💬 **Note from maintainers**
+> ðŸ’¬ **Note from maintainers**
 >
 > This application is purely for demonstration and educational purposes. Its setup and configuration resemble typical real-world applications, but it's not a full-fledged production system. Use this app to learn, experiment, tinker, and practice application testing with Cypress.
 >
@@ -47,12 +49,12 @@ A payment application to demonstrate <strong>real-world</strong> usage of <a hre
 
 ## Features
 
-🛠 Built with [React][reactjs], [XState][xstate], [Express][express], [lowdb][lowdb], [Material-UI][material-ui] and [TypeScript][typescript]
-⚡️ Zero database dependencies
-🚀 Full-stack [Express][express]/[React][reactjs] application with real-world features and tests
-👮‍♂️ Local Authentication
-🔥 Database Seeding with End-to-end Tests
-💻 CI/CD + [Cypress Cloud][cypresscloud]
+ðŸ›  Built with [React][reactjs], [XState][xstate], [Express][express], [lowdb][lowdb], [Material-UI][material-ui] and [TypeScript][typescript]
+âš¡ï¸ Zero database dependencies
+ðŸš€ Full-stack [Express][express]/[React][reactjs] application with real-world features and tests
+ðŸ‘®â€â™‚ï¸ Local Authentication
+ðŸ”¥ Database Seeding with End-to-end Tests
+ðŸ’» CI/CD + [Cypress Cloud][cypresscloud]
 
 ## Getting Started
 
@@ -60,7 +62,7 @@ The Cypress Real-World App (RWA) is a full-stack Express/React application backe
 
 The app is bundled with [example data](./data/database.json) (`data/database.json`) that contains everything you need to start using the app and run tests out-of-the-box.
 
-> 🚩 **Note**
+> ðŸš© **Note**
 >
 > You can login to the app with any of the [example app users](./data/database.json#L2). The default password for all users is `s3cret`.
 > Example users can be seen by running `yarn list:dev:users`.
@@ -105,7 +107,7 @@ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn install
 yarn dev
 ```
 
-> 🚩 **Note**
+> ðŸš© **Note**
 >
 > The app will run on port `3000` (frontend) and `3001` (API backend) by default. Please make sure there are no other applications or services running on both ports.
 > If you want to change the default ports, you can do so by modifying `PORT` and `VITE_BACKEND_PORT` variables in `.env` file.
@@ -117,7 +119,7 @@ yarn dev
 yarn cypress:open
 ```
 
-> 🚩 **Note**
+> ðŸš© **Note**
 >
 > If you have changed the default ports, then you need to update Cypress configuration file (`cypress.config.ts`) locally.
 > There are three properties that you need to update in `cypress.config.ts`: `e2e.baseUrl`, `expose.apiUrl`, and `expose.codeCoverage.url`.
@@ -280,7 +282,7 @@ This project is licensed under the terms of the [MIT license](/LICENSE).
 [awsamplify]: https://amplify.aws
 [google]: https://google.com
 
-## Contributors ✨
+## Contributors âœ¨
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
 

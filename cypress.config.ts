@@ -72,7 +72,7 @@ export default defineConfig({
     viewportHeight: 1000,
     viewportWidth: 1280,
     experimentalRunAllSpecs: true,
-    experimentalStudio: true,
+    //experimentalStudio: true,
     setupNodeEvents(on, config) {
       const testDataApiEndpoint = `${config.expose.apiUrl}/testData`;
 
@@ -86,6 +86,11 @@ export default defineConfig({
       };
 
       on("task", {
+        // print to the terminal running Cypress (used for a11y violation reports)
+        log(message: string) {
+          console.log(message);
+          return null;
+        },
         async "db:seed"() {
           // seed database with test data
           const { data } = await axios.post(`${testDataApiEndpoint}/seed`);

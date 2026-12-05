@@ -1,6 +1,8 @@
 // @ts-check
 import "@cypress/code-coverage/support";
 import "./commands";
+import "./rwa-commands";
+import "cypress-axe";
 import { isMobile } from "./utils";
 
 beforeEach(() => {
